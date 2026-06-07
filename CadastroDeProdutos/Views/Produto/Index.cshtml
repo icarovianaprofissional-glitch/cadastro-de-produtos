@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Produtos";
+}
+
+<div class="container">
+    <h1>Catálogo de Produtos</h1>
+    
+    <div class="row">
+        @{
+            var produtos = (List<string>)ViewBag.Produtos;
+            var precos = (List<double>)ViewBag.Precos;
+            
+            for (int i = 0; i < produtos.Count; i++)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">@produtos[i]</h5>
+                            <p class="card-text text-primary font-weight-bold">
+                                R$ @precos[i].ToString("F2")
+                            </p>
+                            <button class="btn btn-primary btn-sm">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
